@@ -5,7 +5,7 @@ import upload from "../middleware/uploadMiddleware.js";
 import multer from "multer";
 import validateFileContent from "../middleware/fileValidationMiddleware.js";
 import { uploadLimiter } from "../middleware/rateLimitMiddleware.js";
-
+import { downloadLimiter } from "../middleware/rateLimitMiddleware.js";
 import {
     uploadFile,
     getMyFiles,
@@ -33,6 +33,7 @@ router.delete(
 router.get(
     "/:id/download",
     authMiddleware,
+    downloadLimiter,
     downloadFile
 );
 

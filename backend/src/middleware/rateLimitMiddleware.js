@@ -30,3 +30,17 @@ export const uploadLimiter = rateLimit({
     standardHeaders: "draft-8",
     legacyHeaders: false
 });
+
+
+export const downloadLimiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minute
+    limit: 30,
+    message: {
+        success: false,
+        message: "Too many download attempts. Please try again later."
+    },
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});
+
+
