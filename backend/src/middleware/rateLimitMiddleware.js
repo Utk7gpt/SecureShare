@@ -1,0 +1,32 @@
+
+import { rateLimit } from "express-rate-limit";
+
+// Signup and login protection
+export const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    message: {
+        success: false,
+        message: "Too many attempts. Please try again later."
+    },
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});
+
+// File upload protection
+export const uploadLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+
+    handler: (req, res) => {
+        console.log("UPLOAD RATE LIMIT REACHED");
+
+        return res.status(429).json({
+            success: false,
+            message: "Too many upload attempts. Please try again later."
+        });
+    },
+
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});

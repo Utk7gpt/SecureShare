@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:5000/api/shares
+description: ""
+url: http://localhost:5000/api/shares
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fileId\": \"6b2b69692fa2ca132bbc9214\",\r
+
+    \    \"expiresInHours\": 24\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ppl}}"
+order: 1000
