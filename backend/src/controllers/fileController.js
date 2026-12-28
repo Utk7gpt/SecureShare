@@ -176,8 +176,7 @@ export const deleteFile = async (req, res) => {
         // 4. Delete MongoDB metadata
         
         try {
-            throw new Error("SIMULATED_DATABASE_FAILURE");
-            
+
             const result = await File.deleteOne({
                 _id: file._id,
                 owner: req.user.id

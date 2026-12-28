@@ -23,3 +23,4 @@ router.patch("/:id/revoke", authMiddleware, revokeShareLink);
 
 router.get("/:token", getSharedFile);
 export default router;
+
