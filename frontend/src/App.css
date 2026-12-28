@@ -828,3 +828,73 @@ button {
 .section-header .secondary-button {
     text-decoration: none;
 }
+
+
+.activity-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 45px;
+    min-height: 100vh;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: #111a2b;
+    border: 1px solid #253149;
+    border-radius: 12px;
+    transition: border-color 0.2s;
+}
+
+.activity-card:hover {
+    border-color: #6366f1;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #1e1b4b;
+    color: #a5b4fc;
+}
+
+.activity-details {
+    min-width: 0;
+}
+
+.activity-details h3 {
+    color: #f1f5f9;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.activity-details p {
+    color: #94a3b8;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.activity-details span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+@media (max-width: 650px) {
+    .activity-page {
+        padding: 25px 15px;
+    }
+}

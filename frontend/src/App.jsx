@@ -8,7 +8,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Files from "./pages/Files";
 import Shares from "./pages/Shares";
-
+import Activity from "./pages/Activity.jsx";
 import {
     ShieldCheck,
     LayoutDashboard,
@@ -120,10 +120,10 @@ function Dashboard() {
                         Shared Links
                     </Link>
 
-                    <a className="nav-item">
-                        <History size={19} />
-                        Activity Logs
-                    </a>
+                  <Link to="/activity" className="nav-item">
+    <History size={19} />
+    Activity Logs
+</Link>
                 </nav>
 
                 <div className="sidebar-bottom">
@@ -341,6 +341,14 @@ function App() {
                 element={<Navigate to="/dashboard" replace />}
             />
 
+            <Route
+    path="/activity"
+    element={
+        <ProtectedRoute>
+            <Activity />
+        </ProtectedRoute>
+    }
+/>
             <Route
                 path="*"
                 element={<Navigate to="/" replace />}

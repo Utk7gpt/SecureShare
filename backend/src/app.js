@@ -9,7 +9,7 @@ import helmet from "helmet";
 import dotenv from "dotenv";
 import validateEnv from "./config/validateEnv.js";
 import recoverQuarantinedFiles from "./utils/recoverQuarantinedFiles.js";
-
+import auditRoutes from "./routes/auditRoutes.js";
 dotenv.config();
 validateEnv();
 
@@ -22,6 +22,12 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/files", fileRoutes);
 app.use("/api/shares", shareRoutes);
+app.use("/api/audit", auditRoutes);
+app.get("/api/audit/direct-test", (req, res) => {
+    res.json({
+        message: "Direct audit route is working"
+    });
+});
 app.get("/", (req, res) => {
     res.send("Welcome to SecureShare API");
 });
