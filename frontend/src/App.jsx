@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Files from "./pages/Files";
 import { Link } from "react-router-dom";
+import Shares from "./pages/Shares.jsx";
 import {
     ShieldCheck,
     LayoutDashboard,
@@ -106,11 +107,10 @@ function Dashboard() {
                         <h2>--</h2>
                     </div>
 
-                    <div className="stat-card">
-                        <Share2 />
-                        <p>Shared Links</p>
-                        <h2>--</h2>
-                    </div>
+                  <Link to="/shares">
+    <Share2 size={18} />
+    <span>Shared Links</span>
+</Link>
 
                     <div className="stat-card">
                         <ShieldCheck />
@@ -163,7 +163,15 @@ function App() {
                         <Files />
                     </ProtectedRoute>
                 }
-            />
+                      />
+                      <Route
+              path="/shares"
+              element={
+                  <ProtectedRoute>
+                      <Shares />
+                  </ProtectedRoute>
+              }
+          />
             <Route
                 path="/"
                 element={<Navigate to="/dashboard" replace />}
