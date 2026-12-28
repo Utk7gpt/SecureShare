@@ -1,6 +1,7 @@
 
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
+import { shareLimiter } from "../middleware/rateLimitMiddleware.js";
 import {
     createShareLink,
     getSharedFile,
@@ -14,7 +15,7 @@ router.get("/test", (req, res) => {
     res.send("Share routes working");
 });
 
-router.post("/", authMiddleware, createShareLink);
+router.post("/", authMiddleware, shareLimiter, createShareLink);
 
 router.get("/my-shares", authMiddleware, getMyShares);
 
