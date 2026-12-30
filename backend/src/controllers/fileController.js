@@ -20,6 +20,7 @@ export const uploadFile = async (req, res) => {
             size: req.file.size,
             owner: req.user.id
         });
+
         await logActivity({
             userId: req.user.id,
             action: "FILE_UPLOAD",
@@ -27,6 +28,7 @@ export const uploadFile = async (req, res) => {
             details: `Uploaded file: ${file.originalName}`,
             req
         });
+
         return res.status(201).json({
             message: "File uploaded successfully",
             file: {
@@ -39,9 +41,14 @@ export const uploadFile = async (req, res) => {
     } catch (error) {
         console.error("Upload error:", error);
 
-        // Remove physical file if database save fails
         if (req.file?.path) {
             await fs.promises.unlink(req.file.path).catch(() => {});
+        }
+
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "A file with this name already exists in your account"
+            });
         }
 
         return res.status(500).json({
