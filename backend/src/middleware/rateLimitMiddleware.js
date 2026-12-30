@@ -3,12 +3,14 @@ import { rateLimit } from "express-rate-limit";
 
 // Signup and login protection
 export const authLimiter = rateLimit({
-    windowMs: 60 * 1000,
-    limit: 20,
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+
     message: {
         success: false,
-        message: "Too many attempts. Please try again later."
+        message: "Too many authentication attempts. Please try again after 15 minutes."
     },
+
     standardHeaders: "draft-8",
     legacyHeaders: false
 });
@@ -19,7 +21,6 @@ export const uploadLimiter = rateLimit({
     limit: 10,
 
     handler: (req, res) => {
-        console.log("UPLOAD RATE LIMIT REACHED");
 
         return res.status(429).json({
             success: false,
@@ -55,3 +56,15 @@ export const shareLimiter = rateLimit({
     legacyHeaders: false
 });
 
+export const publicShareLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 20,
+
+    message: {
+        success: false,
+        message: "Too many download attempts. Please try again later."
+    },
+
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});
